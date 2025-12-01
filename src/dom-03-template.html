@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script type="application/javascript" src="./js/dom-03-template.js" ></script>
+    <link rel="stylesheet" href="css/dom.css">
+    <title>DOM-03 : Template</title>
+</head>
+<body>
+    <button type="button" class="app-cmp-add-number-input">Add</button>
+    <div class = "app-cmp-add-number-list">
+        <template class="app-tmp-number-component">
+            <div class="app-cmp-number">
+            <label>
+                <B>Number <span class="app-title-number"></span></B>
+                <input type ="number" class="app-inp-number" />
+            </label>
+        </div>
+        </template>
+    </div>
+
+    <label>
+        <B>Result :</B>
+        <output class="app-out-number">0</output><br />
+    </label>
+</body>
+</html>
