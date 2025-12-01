@@ -1,132 +1,214 @@
+/* กำหนดตัวแปรและรีเซ็ตพื้นฐาน */
 :root {
-    font-family:
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      Oxygen,
-      Ubuntu,
-      Cantarell,
-      'Open Sans',
-      'Helvetica Neue',
-      sans-serif;
-  
-    --app-monospace-font: ui-monospace, monospace;
-  }
-  
-  :root,
-  body {
-    padding: 0px;
-    margin: 0px;
-  }
-  
-  .app-cl-primary {
-    --app-color: blue;
-  }
-  
-  .app-cl-warn {
-    --app-color: red;
-  }
-  
-  .app-cl-column-container {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif;
+
+  --app-monospace-font: ui-monospace, monospace;
+  --app-color-primary: #007bff; /* ใช้สีน้ำเงินเป็นสีหลัก */
+  --app-color-warn: #dc3545; /* ใช้สีแดงสำหรับเตือน */
+  --app-spacing: 4px;
+  --app-padding-small: 0.5em 1ch;
+  --app-max-section-width: 400px; /* จำกัดความกว้าง Section ให้กว้างขึ้นเล็กน้อย */
+}
+
+:root,
+body {
+  padding: 0px;
+  margin: 0px;
+}
+
+/* ------------------------------------------------ */
+
+/* การจัดวาง Body และองค์ประกอบหลักให้อยู่กึ่งกลาง */
+body {
+    padding: 20px 0;
+    /* จัด Body ให้อยู่กึ่งกลางหน้าจอ */
     display: flex;
     flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+}
+
+/* ------------------------------------------------ */
+
+/* Utility Classes สำหรับสี */
+/* กำหนดสีหลักให้ปุ่ม add section */
+.app-cmd-add-section {
+    --app-color: var(--app-color-primary);
+}
+
+/* กำหนดสีหลักให้ Section Header */
+.app-cmp-section-header {
+    --app-color: var(--app-color-primary);
+}
+
+/* กำหนดสีเตือนสำหรับปุ่มลบ */
+.app-cl-warn {
+    --app-color: var(--app-color-warn);
+}
+
+/* ------------------------------------------------ */
+
+/* การจัดรูปแบบตัวเลข (ใช้ Monospace และชิดขวา) */
+input[type='number'],
+.app-cl-number {
+  font-family: var(--app-monospace-font);
+  text-align: right;
+  padding: 0.25em 0.5ch;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+/* Output Number */
+.app-out-number {
+    font-weight: bold;
+    text-decoration: underline double;
+    /* ลบ padding-right ที่อยู่ใน HTML ออกเพื่อให้โค้ด CSS ควบคุมแทน */
+}
+
+/* ------------------------------------------------ */
+
+/* Component: ปุ่ม (Button) */
+.app-cl-btn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+
+  padding: var(--app-padding-small);
+  margin: 2px; /* เพิ่ม margin เล็กน้อย */
   
-    row-gap: 4px;
+  border: 1px solid currentColor; /* ใช้สีปัจจุบันของปุ่มเป็นสีขอบ */
+  border-radius: 4px;
+  background-color: transparent;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  /* ดึงสีจาก Utility class (app-cl-primary/warn) หรือ inherit */
+  color: var(--app-color, inherit); 
+
+  & > * {
+    pointer-events: none; /* ป้องกันการคลิกที่ไอคอน/ข้อความย่อย */
+  }
+
+  /* ปุ่มที่มีเฉพาะไอคอน */
+  &.app-cl-icon {
+    padding: 4px; /* ปรับ padding ให้ไอคอนดูเล็กลง */
+  }
+
+  &:disabled {
+    opacity: 0.25;
   }
   
-  input[type='number'],
-  .app-cl-number {
-    font-family: var(--app-monospace-font);
-    text-align: right;
+  &:hover:not(:disabled) {
+      background-color: color-mix(in srgb, currentColor 10%, transparent); /* ใช้สีปัจจุบันของปุ่ม ผสมกับโปร่งใส */
   }
+}
+
+/* ------------------------------------------------ */
+
+/* Component: Section List */
+.app-cmp-section-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 15px; /* ระยะห่างระหว่างแต่ละ Section */
+  width: var(--app-max-section-width); /* ใช้ width คงที่เพื่อให้ Section อยู่กึ่งกลาง */
+}
+
+
+/* Component: Section (แต่ละบล็อก) */
+.app-cmp-section {
+  display: flex;
+  flex-direction: column;
+
+  width: min(var(--app-max-section-width), 95vw); /* จำกัดความกว้างไม่ให้เกิน 95% ของ viewport */
   
-  .app-cl-btn {
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  /* ใช้ margin auto เพื่อจัดกึ่งกลางแนวนอน (แม้ว่าเราจะควบคุมด้วย body แล้วก็ตาม) */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Section Header (Title + Buttons) */
+.app-cmp-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.app-cmp-section-header > * {
+    /* จัดกลุ่มปุ่มลบใน header */
+    display: flex;
+    gap: var(--app-spacing);
+}
+
+.app-title-section {
+    font-size: 1.2rem;
+    color: var(--app-color, inherit); /* ดึงสีจาก header */
+}
+
+/* ------------------------------------------------ */
+
+/* Component: Number Input List */
+.app-cmp-number-list {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--app-spacing);
+    margin: 10px 0;
+}
+
+/* Component: Number Input Item */
+.app-cmp-number {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+
+  & > label {
+    flex: 1 0 auto;
     display: inline-flex;
     flex-direction: row;
-  
-    align-items: center;
-  
-    padding: 0.5em 1ch;
-  
-    font-weight: bold;
-  
-    color: var(--app-color, inherit);
-  
-    & > * {
-      pointer-events: none;
-    }
-  
-    &.app-cl-icon {
-      padding: 0px;
-    }
-  
-    &:disabled {
-      opacity: 0.25;
-    }
-  }
-  
-  .app-cmp-number {
-    display: flex;
-    flex-direction: row;
-  
-    align-items: stretch;
-  
-    & > label {
-      flex: 1 0 auto;
-  
-      display: inline-flex;
-      flex-direction: row;
-  
-      align-items: baseline;
-  
-      & > b {
+    align-items: baseline;
+    gap: 4px; /* ระยะห่างใน label */
+
+    & > b {
+        /* ส่วนข้อความนำ (Number 1 ::) */
         display: inherit;
         flex-direction: inherit;
         align-items: inherit;
-  
+
         margin-right: 1ch;
-  
-        width: 10ch;
-  
+        width: 10ch; /* ความกว้างคงที่ 10 ตัวอักษร */
+        
         & > .app-title-number {
-          margin-left: auto;
-  
-          font-family: var(--app-monospace-font);
+            margin-left: auto; /* ผลักตัวเลขชิดขวาในความกว้าง 10ch */
+            font-family: var(--app-monospace-font);
         }
-      }
-  
-      & > :is(input, output) {
+    }
+
+    & > :is(input, output) {
         flex: 1 0 auto;
-  
         box-sizing: border-box;
         height: 100%;
-      }
-  
-      & > output {
-        font-weight: bold;
-        text-decoration: underline double;
-      }
     }
   }
-  
-  .app-cmp-section {
-    display: flex;
-    flex-direction: column;
-  
-    width: min(320px, 100%);
-  
-    margin-left: auto;
-    margin-right: auto;
-  
-    & > header {
-      margin-bottom: 8px;
-    }
-  
-    .app-cmp-number-list {
-      display: flex;
-      flex-direction: column;
-      row-gap: 4px;
-    }
-  }
+}
